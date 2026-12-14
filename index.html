@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA para recursos multimedia</title>
+<meta name="description" content="Guía para estudiantes: Gamma, Adobe Firefly y Synthesia, con manuales en PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111014);--ink:light-dark(#151418,#f1f0f4);--mut:light-dark(#55535c,#b4b2bc);--line:light-dark(#e3e2e8,#2c2a33);--acc:#d6246e;--c1:#d6246e;--c2:light-dark(#fde4ee,#2a1520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(38px,6vw,56px);font-weight:900}h2{font-size:clamp(28px,3.6vw,40px);display:flex;gap:.4em;align-items:center}h3{font-size:21px;margin-top:1.6em}h4{font-size:17px;margin:0 0 .3em}
+.ic{font-size:.8em}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.tint{background:light-dark(color-mix(in srgb,var(--c2) 55%,#fff),color-mix(in srgb,var(--c1) 14%,#111014))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+header .brand{font:900 18px "Red Hat Display",sans-serif;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav a{text-decoration:none;padding:10px 14px;border-radius:22px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+header nav a[aria-current]{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{background:var(--c1);color:#fff}
+.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.lead{font-size:clamp(18px,2.2vw,22px);max-width:34ch}
+.crumb{opacity:.85;font-size:14px;margin:0 0 12px}
+.art svg{width:100%;height:auto;display:block}
+.sub{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.sub a{background:#fff;color:var(--c1);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:22px;min-height:44px;display:inline-flex;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
+.two p{max-width:68ch}
+.facts{margin:0;border-top:4px solid var(--c1)}
+.facts div{padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--mut)}.facts dd{margin:0;font-weight:600}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.steps li{counter-increment:s;background:var(--bg);border-radius:10px;padding:18px 18px 16px 70px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--c1);color:#fff;font:900 20px/40px "Red Hat Display",sans-serif;text-align:center}
+.steps p{margin:.3em 0 0;font-size:15.5px;color:var(--mut)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 32px}
+.pairs.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.pairs div{border-top:2px solid var(--c1);padding-top:12px}.pairs p{margin:0;color:var(--mut)}
+.cases div{background:var(--c2);border:0;padding:16px;border-radius:10px}
+:root:not([data-theme=light]) .cases div{background:light-dark(var(--c2),color-mix(in srgb,var(--c1) 20%,#111014))}
+.note{color:var(--mut);margin-top:-.3em}
+.prompts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.pr{background:var(--bg);border-radius:10px;padding:14px 16px;border:1px solid var(--line)}
+.prh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.pt{margin:.5em 0 0;font-family:ui-monospace,Menlo,monospace;font-size:14.5px;line-height:1.5}
+button.cp{font:600 15px "Red Hat Text",sans-serif;background:var(--c1);color:#fff;border:0;border-radius:22px;padding:0 16px;min-height:44px;cursor:pointer;flex:none}
+.warn{margin-top:36px;padding:20px 24px;border-left:6px solid var(--acc);background:light-dark(#fdeef4,#26131c)}
+.warn h3{margin-top:0}.warn ul{margin:0;padding-left:1.2em}
+.pdf{display:flex;gap:20px;align-items:center;background:var(--bg);border-radius:12px;padding:20px;flex-wrap:wrap}
+.pdf>div:nth-child(2){flex:1 1 280px}.pdf h3{margin-top:0}.pdf p{margin:0;color:var(--mut)}
+a.dl{background:var(--c1);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:22px;min-height:44px;display:inline-flex;align-items:center}a.dl.alt{background:none;color:inherit;border:2px solid currentColor}
+.doc{width:64px;height:82px;background:var(--c1);border-radius:4px 18px 4px 4px;display:grid;place-items:end center;padding-bottom:12px;color:#fff;font-family:"Red Hat Display",sans-serif}
+.gh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:1.6em}.gh h3{margin:0}
+table{border-collapse:collapse;width:100%;background:var(--bg);border-radius:10px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-family:"Red Hat Display",sans-serif}td:first-child{white-space:nowrap;font-weight:600;color:var(--c1)}
+:root[data-theme=dark] td:first-child{color:inherit}
+.foot{font-size:14px;color:var(--mut);margin-top:20px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.home{background:var(--acc);color:#fff}
+.home .lead{max-width:46ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;text-decoration:none;border-radius:14px;overflow:hidden;background:var(--c2);color:var(--ink)}
+:root:not([data-theme=light]) .card{background:light-dark(var(--c2),color-mix(in srgb,var(--c1) 22%,#111014))}
+.mini{background:var(--c1);padding:16px 24px 6px}.ct{padding:18px 20px 22px}.ct p{margin:0 0 12px;color:var(--mut)}
+.go{font-weight:600;color:var(--c1)}:root[data-theme=dark] .go{color:inherit}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.keys div{border-top:2px solid var(--acc);padding-top:12px}.keys p{margin:0;color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) td:first-child,:root:not([data-theme=light]) .go{color:inherit}}
+@media(max-width:760px){header{position:static}.hg,.two{grid-template-columns:minmax(0,1fr)}.art{max-width:420px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mut)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="wrap"><a class="brand" href="#inicio">IA para recursos multimedia</a>
+<nav aria-label="Subpáginas"><a href="#inicio" data-n="inicio">Inicio</a><a href="#gamma" data-n="gamma">Gamma</a><a href="#firefly" data-n="firefly">Adobe Firefly</a><a href="#synthesia" data-n="synthesia">Synthesia</a></nav></div></header>
+<main>
+<section class="view" id="v-inicio" data-v="inicio">
+ <div class="band home"><div class="wrap">
+  <p class="crumb">Clasificación de herramientas de IA · categoría 6</p>
+  <h1>Generación de recursos multimedia con IA</h1>
+  <p class="lead">Tres herramientas para crear presentaciones, imágenes y videos para tus trabajos universitarios. Cada subpágina responde a cuatro preguntas: qué es, cómo se usa, qué te aporta al aprender y dónde está su manual.</p>
+ </div></div>
+ <div class="band"><div class="wrap"><div class="cards"><a class="card" href="#gamma" style="--c1:#2d2a8c;--c2:#e7e6fb"><div class="mini"><svg viewBox="0 0 400 300" role="img" aria-label="Tarjetas de una presentación generadas por IA">
+<ellipse cx="205" cy="272" rx="150" ry="14" fill="#000" opacity=".18"/>
+<g transform="rotate(-10 200 160)"><rect x="70" y="70" width="230" height="150" rx="12" fill="#8e8be6"/></g>
+<g transform="rotate(-4 200 160)"><rect x="85" y="72" width="230" height="150" rx="12" fill="#c9c7f5"/></g>
+<rect x="100" y="78" width="230" height="160" rx="12" fill="#fff"/>
+<rect x="100" y="78" width="230" height="10" rx="5" fill="#ffcf3f"/>
+<rect x="120" y="104" width="120" height="14" rx="4" fill="#2d2a8c"/>
+<rect x="120" y="130" width="90" height="7" rx="3" fill="#b9b8d8"/><rect x="120" y="146" width="80" height="7" rx="3" fill="#b9b8d8"/><rect x="120" y="162" width="92" height="7" rx="3" fill="#b9b8d8"/>
+<rect x="228" y="128" width="84" height="88" rx="8" fill="#e7e6fb"/>
+<rect x="240" y="180" width="12" height="26" fill="#2d2a8c"/><rect x="258" y="162" width="12" height="44" fill="#6f6ce0"/><rect x="276" y="146" width="12" height="60" fill="#ffcf3f"/>
+<rect x="120" y="190" width="70" height="22" rx="11" fill="#2d2a8c"/>
+<path d="M342 54l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#ffcf3f"/><path d="M60 230l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/>
+</svg></div><div class="ct"><h3>Gamma</h3><p>De una idea a una presentación, un documento o una página web en minutos.</p><span class="go">Ver subpágina →</span></div></a><a class="card" href="#firefly" style="--c1:#c2361a;--c2:#fde7e1"><div class="mini"><svg viewBox="0 0 400 300" role="img" aria-label="Imagen generada con un pincel de IA">
+<ellipse cx="190" cy="274" rx="150" ry="13" fill="#000" opacity=".18"/>
+<rect x="60" y="60" width="250" height="200" rx="10" fill="#fff"/>
+<clipPath id="fc"><rect x="74" y="74" width="222" height="172" rx="4"/></clipPath>
+<g clip-path="url(#fc)"><rect x="74" y="74" width="222" height="172" fill="#ffd9a8"/>
+<circle cx="230" cy="130" r="30" fill="#ffb347"/>
+<path d="M74 200 Q130 140 190 190 T296 170 V246 H74z" fill="#e8733f"/>
+<path d="M74 225 Q150 180 220 220 T296 210 V246 H74z" fill="#a8341c"/></g>
+<g transform="rotate(35 320 130)"><rect x="312" y="40" width="16" height="120" rx="6" fill="#3b2a24"/><rect x="310" y="150" width="20" height="18" fill="#c9c9c9"/><path d="M310 168h20l-4 30q-6 10-12 0z" fill="#ff6b3d"/></g>
+<path d="M285 230l7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#fff"/><path d="M340 70l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#ffd166"/>
+</svg></div><div class="ct"><h3>Adobe Firefly</h3><p>Imágenes originales para tus trabajos a partir de una descripción escrita.</p><span class="go">Ver subpágina →</span></div></a><a class="card" href="#synthesia" style="--c1:#0b6b64;--c2:#dcf3ef"><div class="mini"><svg viewBox="0 0 400 300" role="img" aria-label="Video con un presentador virtual y subtítulos">
+<ellipse cx="190" cy="276" rx="155" ry="13" fill="#000" opacity=".18"/>
+<rect x="40" y="56" width="290" height="200" rx="12" fill="#0d2b29"/>
+<rect x="52" y="68" width="266" height="150" rx="6" fill="#bfe9e2"/>
+<rect x="210" y="86" width="90" height="56" rx="4" fill="#fff"/><rect x="220" y="98" width="60" height="7" rx="3" fill="#0b6b64"/><rect x="220" y="112" width="48" height="6" rx="3" fill="#8cc9c0"/><rect x="220" y="124" width="54" height="6" rx="3" fill="#8cc9c0"/>
+<path d="M78 218 Q80 168 130 160 Q180 168 182 218z" fill="#f05a3c"/>
+<circle cx="130" cy="124" r="28" fill="#e9b48f"/><path d="M102 120 Q104 92 132 94 Q158 94 160 118 Q150 104 128 108 Q112 110 102 120z" fill="#2b1d16"/>
+<rect x="98" y="196" width="170" height="16" rx="4" fill="#000" opacity=".65"/><rect x="108" y="202" width="150" height="4" rx="2" fill="#fff"/>
+<rect x="52" y="230" width="266" height="5" rx="2" fill="#2e5552"/><rect x="52" y="230" width="110" height="5" rx="2" fill="#4fd1bd"/>
+<path d="M60 240l12 7-12 7z" fill="#fff"/>
+<g font-family="Red Hat Display,sans-serif" font-weight="700" font-size="15">
+<rect x="300" y="36" width="50" height="30" rx="15" fill="#fff"/><text x="314" y="56" fill="#0b6b64">ES</text>
+<rect x="330" y="84" width="50" height="30" rx="15" fill="#4fd1bd"/><text x="345" y="104" fill="#0d2b29">EN</text>
+<rect x="320" y="132" width="50" height="30" rx="15" fill="#fff"/><text x="335" y="152" fill="#0b6b64">FR</text></g>
+</svg></div><div class="ct"><h3>Synthesia</h3><p>Videos con un presentador virtual a partir de un guion escrito, en más de 140 idiomas.</p><span class="go">Ver subpágina →</span></div></a></div></div></div>
+ <div class="band tint"><div class="wrap"><h2>Claves para usarlas bien</h2><div class="keys">
+  <div><h4>Elige según el objetivo</h4><p>¿Tienes que exponer? Gamma. ¿Necesitas imágenes propias? Firefly. ¿Tienes que entregar un video? Synthesia.</p></div>
+  <div><h4>Combínalas</h4><p>Crea las imágenes en Firefly, ponlas en tu presentación de Gamma y explícala en un video de Synthesia.</p></div>
+  <div><h4>Con ética y criterio</h4><p>Comprueba los datos, cita tus fuentes, declara el uso de IA y respeta la autoría y la imagen de otras personas.</p></div>
+ </div></div></div>
+</section>
+
+<section class="view" id="v-gamma" data-v="gamma" style="--c1:#2d2a8c;--c2:#e7e6fb" hidden>
+ <div class="hero band"><div class="wrap hg">
+  <div><p class="crumb"><a href="#inicio">Generación de recursos multimedia</a> / Gamma</p>
+   <h1>Gamma</h1><p class="lead">De una idea a una presentación, un documento o una página web en minutos.</p>
+   <nav class="scroll sub"><a href="#gamma-que">¿Qué es?</a><a href="#gamma-como">¿Cómo se usa?</a><a href="#gamma-ben">Beneficios</a><a href="#gamma-man">Manual</a></nav></div>
+  <div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="Tarjetas de una presentación generadas por IA">
+<ellipse cx="205" cy="272" rx="150" ry="14" fill="#000" opacity=".18"/>
+<g transform="rotate(-10 200 160)"><rect x="70" y="70" width="230" height="150" rx="12" fill="#8e8be6"/></g>
+<g transform="rotate(-4 200 160)"><rect x="85" y="72" width="230" height="150" rx="12" fill="#c9c7f5"/></g>
+<rect x="100" y="78" width="230" height="160" rx="12" fill="#fff"/>
+<rect x="100" y="78" width="230" height="10" rx="5" fill="#ffcf3f"/>
+<rect x="120" y="104" width="120" height="14" rx="4" fill="#2d2a8c"/>
+<rect x="120" y="130" width="90" height="7" rx="3" fill="#b9b8d8"/><rect x="120" y="146" width="80" height="7" rx="3" fill="#b9b8d8"/><rect x="120" y="162" width="92" height="7" rx="3" fill="#b9b8d8"/>
+<rect x="228" y="128" width="84" height="88" rx="8" fill="#e7e6fb"/>
+<rect x="240" y="180" width="12" height="26" fill="#2d2a8c"/><rect x="258" y="162" width="12" height="44" fill="#6f6ce0"/><rect x="276" y="146" width="12" height="60" fill="#ffcf3f"/>
+<rect x="120" y="190" width="70" height="22" rx="11" fill="#2d2a8c"/>
+<path d="M342 54l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#ffcf3f"/><path d="M60 230l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/>
+</svg></div></div></div>
+ <div class="band" id="gamma-que"><div class="wrap two">
+  <div><h2><span class="ic">📌</span>¿Qué es?</h2><p>Gamma es una plataforma web con inteligencia artificial que genera presentaciones, documentos, páginas web y publicaciones para redes a partir de una instrucción escrita (prompt), de un texto que pegas o de un archivo que importas. En lugar de diapositivas rígidas trabaja con «tarjetas»: bloques que se adaptan solos al contenido y a la pantalla, también en el móvil.</p><p>Su propósito en el ámbito educativo es que el estudiante pase rápido del contenido a una exposición visual clara. La IA hace el borrador y el diseño; tú dedicas el tiempo a lo que se evalúa: investigar, organizar las ideas, comprobar los datos y explicarlos bien.</p></div>
+  <dl class="facts"><div><dt>Tipo de herramienta</dt><dd>IA generativa · creación multimedia</dd></div><div><dt>Dónde se usa</dt><dd>Navegador web (gamma.app); no hace falta instalar nada</dd></div><div><dt>Coste</dt><dd>Plan gratuito con créditos de IA limitados; planes de pago con más créditos</dd></div><div><dt>Qué entrega</dt><dd>Presentación en línea, enlace para compartir, PDF o PowerPoint</dd></div></dl></div></div>
+ <div class="band tint" id="gamma-como"><div class="wrap">
+  <h2><span class="ic">⚙️</span>¿Cómo funciona y cómo se usa?</h2>
+  <h3>Pasos esenciales para empezar</h3><ol class="steps"><li><b>Regístrate</b><p>Entra en gamma.app y pulsa «Registrarse». Puedes usar tu cuenta de Google o un correo. Al principio te pregunta para qué la usarás: elige educación.</p></li><li><b>Crea un gamma nuevo</b><p>Pulsa «Crear nuevo» y elige el modo: «Generar» (desde un prompt), «Pegar texto» (desde tus apuntes) o «Importar» (un archivo o una URL).</p></li><li><b>Elige el formato</b><p>Presentación, documento, página web o publicación para redes. Para una exposición en clase elige «Presentación».</p></li><li><b>Escribe el prompt</b><p>Describe tema, público, duración y estructura. Indica el número de tarjetas, el idioma y cuánto texto quieres en cada una.</p></li><li><b>Revisa el esquema</b><p>Antes de generar, Gamma muestra un esquema (outline) con un título por tarjeta. Edítalo: cambia el orden, junta, borra o añade puntos. Es el paso más importante.</p></li><li><b>Elige un tema visual y genera</b><p>Selecciona una paleta y tipografía (tema) y pulsa «Generar». En menos de un minuto tienes el borrador completo.</p></li><li><b>Edita y comprueba</b><p>Haz clic en cualquier texto para cambiarlo. Usa el botón de IA de cada tarjeta para reescribir, acortar, ampliar o traducir. Cambia imágenes, añade gráficos o vídeos. Comprueba cada dato y añade tus fuentes.</p></li><li><b>Presenta o comparte</b><p>Pulsa «Presentar» para exponer desde el navegador, «Compartir» para enviar el enlace a tu docente o compañeros, o exporta a PDF o PowerPoint.</p></li></ol>
+  <h3>Interfaz básica</h3><div class="pairs four"><div><h4>Panel izquierdo</h4><p>Miniaturas de las tarjetas: para navegar y reordenar arrastrando.</p></div><div><h4>Lienzo central</h4><p>La tarjeta que editas; todo el texto se edita haciendo clic.</p></div><div><h4>Barra derecha</h4><p>Insertar bloques: texto, imágenes, diagramas, tablas, vídeos incrustados.</p></div><div><h4>Barra superior</h4><p>Temas, botón de IA, Compartir, Presentar y Exportar.</p></div></div>
+  <h3>Prompts y comandos clave</h3><p class="note">Cambia lo que está entre corchetes por tu tema.</p><div class="prompts"><div class="pr"><div class="prh"><span>Exposición de clase</span><button class="cp" type="button">Copiar</button></div><p class="pt">Crea una presentación de 8 tarjetas sobre [tema] para una exposición universitaria de 10 minutos. Estructura: introducción, 3 ideas clave con un ejemplo cada una, un caso práctico, conclusiones y referencias. Tono académico y claro, máximo 4 viñetas por tarjeta.</p></div><div class="pr"><div class="prh"><span>Desde tus apuntes</span><button class="cp" type="button">Copiar</button></div><p class="pt">Convierte estas notas de clase en una presentación con una sola idea por tarjeta y un esquema visual en cada una. No inventes información que no esté en las notas: [pega tus notas]</p></div><div class="pr"><div class="prh"><span>Guía de estudio</span><button class="cp" type="button">Copiar</button></div><p class="pt">Crea un documento de repaso sobre [tema] para un examen: conceptos clave con definición breve, un cuadro comparativo, 5 preguntas de autoevaluación y sus respuestas al final.</p></div><div class="pr"><div class="prh"><span>Editar una tarjeta con IA</span><button class="cp" type="button">Copiar</button></div><p class="pt">Simplifica esta tarjeta a 3 viñetas · Añade un ejemplo aplicado a [tu carrera] · Tradúcela al inglés · Conviértela en una línea de tiempo</p></div></div>
+ </div></div>
+ <div class="band" id="gamma-ben"><div class="wrap">
+  <h2><span class="ic">💡</span>Beneficios en el aprendizaje</h2><div class="pairs"><div><h4>Organizar el pensamiento</h4><p>Revisar y corregir el esquema te obliga a decidir qué es importante y en qué orden se explica: es un ejercicio de síntesis.</p></div><div><h4>Más tiempo para el contenido</h4><p>El diseño lo resuelve la IA, así que el tiempo se va a investigar, contrastar fuentes y ensayar la exposición.</p></div><div><h4>Comunicar mejor</h4><p>Las tarjetas con poco texto y apoyo visual mejoran la exposición oral y la comprensión de quien escucha.</p></div><div><h4>Trabajo en equipo</h4><p>Varios compañeros editan el mismo gamma a la vez y dejan comentarios.</p></div><div><h4>Acceso desde cualquier lugar</h4><p>Se comparte con un enlace y se ve bien en el móvil: útil para repasar antes del examen.</p></div></div>
+  <h3>Casos de uso prácticos para estudiantes</h3><div class="pairs four cases"><div><h4>Exposición de un tema</h4><p>Borrador de 8–10 tarjetas que luego completas con tus fuentes.</p></div><div><h4>Resumen de una lectura</h4><p>Pega el resumen de un capítulo y conviértelo en una guía visual.</p></div><div><h4>Portafolio de evidencias</h4><p>Una página web con tus trabajos del semestre.</p></div><div><h4>Presentación de proyecto</h4><p>Problema, objetivos, método, resultados y conclusiones.</p></div></div>
+  <div class="warn"><h3>Úsala con criterio</h3><ul><li>La IA puede inventar datos, cifras o referencias. Comprueba cada afirmación en una fuente fiable.</li><li>Añade tus fuentes en la última tarjeta y cítalas con el formato que pida tu docente (por ejemplo, APA 7).</li><li>No entregues el borrador tal cual: reescribe con tus palabras y añade tu análisis.</li><li>Si tu docente lo pide, declara que usaste IA y para qué.</li></ul></div>
+ </div></div>
+ <div class="band tint" id="gamma-man"><div class="wrap">
+  <h2><span class="ic">📖</span>Manual de uso / Recurso práctico</h2>
+  <div class="pdf"><div class="doc" aria-hidden="true"><b>PDF</b></div><div>
+   <h3>Manual de Gamma en PDF</h3>
+   <p>Guía de Gamma con los cuatro apartados, los pasos, los prompts y el guion del tutorial.</p></div><a class="dl" href="manual-gamma.pdf" download>Descargar manual</a><a class="dl alt" href="manual-gamma.pdf" target="_blank" rel="noopener">Ver en línea</a></div>
+  <div class="gh"><h3>Guion de video tutorial (unos 5 minutos)</h3><button class="cp" type="button" data-t="[0:00–0:20] EN PANTALLA: Portada del tutorial con el logotipo de la herramienta en pantalla
+NARRACIÓN: Hola. En este video vas a aprender a crear una presentación para clase con Gamma, una herramienta de IA, en menos de diez minutos.
+
+[0:20–0:50] EN PANTALLA: Navegador en gamma.app; clic en Registrarse con Google
+NARRACIÓN: Entra en gamma punto app y regístrate con tu cuenta de Google o tu correo. Cuando te pregunte para qué la usarás, elige educación.
+
+[0:50–1:30] EN PANTALLA: Botón Crear nuevo; opciones Generar, Pegar texto, Importar
+NARRACIÓN: Pulsa Crear nuevo. Puedes generar desde un prompt, pegar tus apuntes o importar un archivo. Hoy usaremos Generar y el formato Presentación.
+
+[1:30–2:20] EN PANTALLA: Se escribe el prompt de ejemplo en pantalla
+NARRACIÓN: Un buen prompt dice el tema, el público, la duración y la estructura. Por ejemplo: ocho tarjetas para una exposición de diez minutos, con introducción, tres ideas clave, un caso y conclusiones.
+
+[2:20–3:10] EN PANTALLA: Esquema de tarjetas; se arrastra y edita un título
+NARRACIÓN: Antes de generar, revisa el esquema. Este es el paso clave: cambia el orden, borra lo que sobre y añade lo que falte. Aquí decides tú, no la IA.
+
+[3:10–3:40] EN PANTALLA: Galería de temas; clic en Generar
+NARRACIÓN: Elige un tema visual y pulsa Generar. En unos segundos tienes el borrador.
+
+[3:40–4:40] EN PANTALLA: Edición de una tarjeta; menú de IA: acortar, traducir
+NARRACIÓN: Ahora edita. Haz clic en cualquier texto para cambiarlo y usa el botón de IA para acortar, añadir un ejemplo o traducir. Comprueba cada dato con una fuente fiable.
+
+[4:40–5:10] EN PANTALLA: Tarjeta final de referencias
+NARRACIÓN: Añade una tarjeta de referencias con formato APA. La IA puede equivocarse: la responsabilidad del contenido es tuya.
+
+[5:10–5:40] EN PANTALLA: Botones Presentar, Compartir y Exportar a PDF
+NARRACIÓN: Por último, presenta desde el navegador, comparte el enlace con tu docente o exporta a PDF o PowerPoint. ¡Listo! Ahora inténtalo con tu próximo tema.
+">Copiar guion</button></div>
+  <p class="note">Graba la pantalla mientras sigues los pasos y lee la narración. Luego sube el video a YouTube o Drive.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Tiempo</th><th>En pantalla</th><th>Narración</th></tr></thead><tbody><tr><td>0:00–0:20</td><td>Portada del tutorial con el logotipo de la herramienta en pantalla</td><td>Hola. En este video vas a aprender a crear una presentación para clase con Gamma, una herramienta de IA, en menos de diez minutos.</td></tr><tr><td>0:20–0:50</td><td>Navegador en gamma.app; clic en Registrarse con Google</td><td>Entra en gamma punto app y regístrate con tu cuenta de Google o tu correo. Cuando te pregunte para qué la usarás, elige educación.</td></tr><tr><td>0:50–1:30</td><td>Botón Crear nuevo; opciones Generar, Pegar texto, Importar</td><td>Pulsa Crear nuevo. Puedes generar desde un prompt, pegar tus apuntes o importar un archivo. Hoy usaremos Generar y el formato Presentación.</td></tr><tr><td>1:30–2:20</td><td>Se escribe el prompt de ejemplo en pantalla</td><td>Un buen prompt dice el tema, el público, la duración y la estructura. Por ejemplo: ocho tarjetas para una exposición de diez minutos, con introducción, tres ideas clave, un caso y conclusiones.</td></tr><tr><td>2:20–3:10</td><td>Esquema de tarjetas; se arrastra y edita un título</td><td>Antes de generar, revisa el esquema. Este es el paso clave: cambia el orden, borra lo que sobre y añade lo que falte. Aquí decides tú, no la IA.</td></tr><tr><td>3:10–3:40</td><td>Galería de temas; clic en Generar</td><td>Elige un tema visual y pulsa Generar. En unos segundos tienes el borrador.</td></tr><tr><td>3:40–4:40</td><td>Edición de una tarjeta; menú de IA: acortar, traducir</td><td>Ahora edita. Haz clic en cualquier texto para cambiarlo y usa el botón de IA para acortar, añadir un ejemplo o traducir. Comprueba cada dato con una fuente fiable.</td></tr><tr><td>4:40–5:10</td><td>Tarjeta final de referencias</td><td>Añade una tarjeta de referencias con formato APA. La IA puede equivocarse: la responsabilidad del contenido es tuya.</td></tr><tr><td>5:10–5:40</td><td>Botones Presentar, Compartir y Exportar a PDF</td><td>Por último, presenta desde el navegador, comparte el enlace con tu docente o exporta a PDF o PowerPoint. ¡Listo! Ahora inténtalo con tu próximo tema.</td></tr></tbody></table></div>
+  <p class="foot">Las funciones, los planes y los créditos cambian con frecuencia: comprueba la web oficial, gamma.app, antes de usarla.</p>
+ </div></div>
+</section>
+<section class="view" id="v-firefly" data-v="firefly" style="--c1:#c2361a;--c2:#fde7e1" hidden>
+ <div class="hero band"><div class="wrap hg">
+  <div><p class="crumb"><a href="#inicio">Generación de recursos multimedia</a> / Adobe Firefly</p>
+   <h1>Adobe Firefly</h1><p class="lead">Imágenes originales para tus trabajos a partir de una descripción escrita.</p>
+   <nav class="scroll sub"><a href="#firefly-que">¿Qué es?</a><a href="#firefly-como">¿Cómo se usa?</a><a href="#firefly-ben">Beneficios</a><a href="#firefly-man">Manual</a></nav></div>
+  <div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="Imagen generada con un pincel de IA">
+<ellipse cx="190" cy="274" rx="150" ry="13" fill="#000" opacity=".18"/>
+<rect x="60" y="60" width="250" height="200" rx="10" fill="#fff"/>
+<clipPath id="fc2"><rect x="74" y="74" width="222" height="172" rx="4"/></clipPath>
+<g clip-path="url(#fc2)"><rect x="74" y="74" width="222" height="172" fill="#ffd9a8"/>
+<circle cx="230" cy="130" r="30" fill="#ffb347"/>
+<path d="M74 200 Q130 140 190 190 T296 170 V246 H74z" fill="#e8733f"/>
+<path d="M74 225 Q150 180 220 220 T296 210 V246 H74z" fill="#a8341c"/></g>
+<g transform="rotate(35 320 130)"><rect x="312" y="40" width="16" height="120" rx="6" fill="#3b2a24"/><rect x="310" y="150" width="20" height="18" fill="#c9c9c9"/><path d="M310 168h20l-4 30q-6 10-12 0z" fill="#ff6b3d"/></g>
+<path d="M285 230l7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#fff"/><path d="M340 70l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#ffd166"/>
+</svg></div></div></div>
+ <div class="band" id="firefly-que"><div class="wrap two">
+  <div><h2><span class="ic">📌</span>¿Qué es?</h2><p>Adobe Firefly es la familia de modelos de IA generativa de Adobe y su aplicación web, firefly.adobe.com. Permite crear imágenes a partir de texto y editarlas: rellenar o quitar partes de una foto, ampliar el encuadre o aplicar un estilo. Las versiones recientes añaden también vectores, video y audio, y Firefly está integrado en Photoshop y Adobe Express.</p><p>Adobe indica que sus modelos propios se entrenan con contenido con licencia (como Adobe Stock) y de dominio público, y añade a lo que generas unas «Credenciales de contenido» que indican que se usó IA. En educación su propósito es que el estudiante cree recursos visuales originales (portadas, ilustraciones, storyboards) sin necesidad de saber dibujar y respetando la autoría.</p></div>
+  <dl class="facts"><div><dt>Tipo de herramienta</dt><dd>IA generativa · creación multimedia</dd></div><div><dt>Dónde se usa</dt><dd>Navegador web (firefly.adobe.com), app móvil, Photoshop y Adobe Express</dd></div><div><dt>Coste</dt><dd>Plan gratuito con créditos generativos mensuales; algunas universidades incluyen licencia de Adobe</dd></div><div><dt>Qué entrega</dt><dd>Imágenes en JPG o PNG; varias variaciones por cada prompt</dd></div></dl></div></div>
+ <div class="band tint" id="firefly-como"><div class="wrap">
+  <h2><span class="ic">⚙️</span>¿Cómo funciona y cómo se usa?</h2>
+  <h3>Pasos esenciales para empezar</h3><ol class="steps"><li><b>Inicia sesión</b><p>Entra en firefly.adobe.com y pulsa «Iniciar sesión». Crea un Adobe ID con tu correo o usa Google o Apple. Pregunta si tu universidad tiene licencia de Adobe: suele dar más créditos.</p></li><li><b>Elige un módulo</b><p>En la página principal elige qué quieres hacer: «Texto a imagen» para crear desde cero, «Relleno generativo» para editar una foto o «Expansión generativa» para ampliar el encuadre.</p></li><li><b>Escribe el prompt</b><p>Describe la imagen con detalle: qué aparece, qué hace, dónde está, en qué estilo y con qué luz. Escribe en español o en inglés.</p></li><li><b>Ajusta los parámetros</b><p>En el panel lateral elige la relación de aspecto (horizontal para presentaciones, vertical para pósteres), el tipo de contenido (foto o arte) y los efectos de estilo. Puedes subir una imagen de referencia de composición o de estilo.</p></li><li><b>Genera y compara</b><p>Pulsa «Generar». Firefly crea varias variaciones. Elige la que mejor comunica la idea.</p></li><li><b>Refina</b><p>Cambia una palabra del prompt y vuelve a generar, o usa «Generar similares». Con el relleno generativo pinta una zona y escribe qué quieres añadir o quitar.</p></li><li><b>Descarga y declara</b><p>Descarga la imagen. Si la pones en un trabajo, indica en el pie que fue generada con Adobe Firefly. Añade los textos después en Express, Canva o tu presentación.</p></li></ol>
+  <h3>Interfaz básica</h3><div class="pairs four"><div><h4>Caja de prompt</h4><p>Abajo o arriba del lienzo: escribes la descripción y pulsas Generar.</p></div><div><h4>Panel izquierdo</h4><p>Modelo, relación de aspecto, tipo de contenido, referencias y efectos de estilo.</p></div><div><h4>Lienzo</h4><p>Las variaciones generadas; al pasar el ratón aparecen descargar, editar y similares.</p></div><div><h4>Contador de créditos</h4><p>Cuántas generaciones te quedan en el mes.</p></div></div>
+  <h3>Prompts y comandos clave</h3><p class="note">Cambia lo que está entre corchetes por tu tema.</p><div class="prompts"><div class="pr"><div class="prh"><span>Fórmula</span><button class="cp" type="button">Copiar</button></div><p class="pt">sujeto + acción + entorno + estilo + iluminación + encuadre</p></div><div class="pr"><div class="prh"><span>Ilustración didáctica</span><button class="cp" type="button">Copiar</button></div><p class="pt">Ilustración plana de una célula animal con sus organelos bien diferenciados, fondo blanco, estilo infografía educativa, colores suaves, vista frontal</p></div><div class="pr"><div class="prh"><span>Portada de trabajo</span><button class="cp" type="button">Copiar</button></div><p class="pt">Fotografía de estudiantes universitarios trabajando en un laboratorio de química con gafas de protección, luz natural de ventana, plano general, ambiente profesional</p></div><div class="pr"><div class="prh"><span>Storyboard</span><button class="cp" type="button">Copiar</button></div><p class="pt">Viñeta estilo cómic en blanco y negro: una ingeniera revisa los planos de un puente al amanecer, plano medio, trazo limpio</p></div><div class="pr"><div class="prh"><span>Relleno generativo</span><button class="cp" type="button">Copiar</button></div><p class="pt">Selecciona la pared del fondo y escribe: una pizarra con fórmulas matemáticas</p></div></div>
+ </div></div>
+ <div class="band" id="firefly-ben"><div class="wrap">
+  <h2><span class="ic">💡</span>Beneficios en el aprendizaje</h2><div class="pairs"><div><h4>Visualizar lo abstracto</h4><p>Convertir un concepto en imagen ayuda a entenderlo y a recordarlo: procesos biológicos, escenarios históricos, prototipos.</p></div><div><h4>Pensamiento visual y creatividad</h4><p>Escribir un buen prompt obliga a describir con precisión; comparar variaciones entrena el criterio visual.</p></div><div><h4>Recursos propios y legales</h4><p>Evitas copiar imágenes de Google con derechos de autor: creas las tuyas y las declaras.</p></div><div><h4>Alfabetización mediática</h4><p>Las Credenciales de contenido ayudan a reconocer imágenes hechas con IA y a hablar de ética y desinformación.</p></div><div><h4>Prototipado rápido</h4><p>En diseño, arquitectura, marketing o comunicación sirve para probar ideas antes de producirlas.</p></div></div>
+  <h3>Casos de uso prácticos para estudiantes</h3><div class="pairs four cases"><div><h4>Portada de un informe</h4><p>Una imagen original que represente el tema del trabajo.</p></div><div><h4>Ilustrar una infografía</h4><p>Iconos y escenas para cada sección; el texto se añade después.</p></div><div><h4>Storyboard de un video</h4><p>Una viñeta por escena antes de grabar.</p></div><div><h4>Material para exponer</h4><p>Imágenes coherentes en estilo para toda una presentación.</p></div></div>
+  <div class="warn"><h3>Úsala con criterio</h3><ul><li>Un diagrama científico generado puede tener errores (órganos, cifras, rótulos). Compáralo con una fuente académica.</li><li>La IA escribe mal el texto dentro de las imágenes: añádelo tú después.</li><li>No generes imágenes de personas reales ni imágenes que puedan engañar o pasar por fotografías auténticas.</li><li>Indica siempre en el pie de imagen que fue generada con IA y con qué herramienta.</li></ul></div>
+ </div></div>
+ <div class="band tint" id="firefly-man"><div class="wrap">
+  <h2><span class="ic">📖</span>Manual de uso / Recurso práctico</h2>
+  <div class="pdf"><div class="doc" aria-hidden="true"><b>PDF</b></div><div>
+   <h3>Manual de Adobe Firefly en PDF</h3>
+   <p>Guía de Adobe Firefly con los cuatro apartados, los pasos, los prompts y el guion del tutorial.</p></div><a class="dl" href="manual-firefly.pdf" download>Descargar manual</a><a class="dl alt" href="manual-firefly.pdf" target="_blank" rel="noopener">Ver en línea</a></div>
+  <div class="gh"><h3>Guion de video tutorial (unos 5 minutos)</h3><button class="cp" type="button" data-t="[0:00–0:20] EN PANTALLA: Portada del tutorial con ejemplos de imágenes generadas
+NARRACIÓN: Hola. Hoy vas a aprender a crear imágenes originales para tus trabajos con Adobe Firefly, sin saber dibujar.
+
+[0:20–0:50] EN PANTALLA: firefly.adobe.com; Iniciar sesión
+NARRACIÓN: Entra en firefly punto adobe punto com e inicia sesión con un Adobe ID o tu cuenta de Google. Si tu universidad tiene licencia de Adobe, úsala.
+
+[0:50–1:20] EN PANTALLA: Página principal; clic en Texto a imagen
+NARRACIÓN: Elige Texto a imagen. Aquí describes lo que quieres y Firefly lo dibuja.
+
+[1:20–2:20] EN PANTALLA: Fórmula del prompt en pantalla; se escribe el ejemplo
+NARRACIÓN: Usa esta fórmula: sujeto, acción, entorno, estilo, iluminación y encuadre. Por ejemplo: ilustración plana de una célula animal con sus organelos, fondo blanco, estilo infografía educativa.
+
+[2:20–3:00] EN PANTALLA: Panel lateral: relación de aspecto y tipo de contenido
+NARRACIÓN: Antes de generar, elige la relación de aspecto: horizontal para presentaciones, vertical para pósteres. Y el tipo: foto o arte.
+
+[3:00–3:40] EN PANTALLA: Aparecen las variaciones; se compara y se elige una
+NARRACIÓN: Pulsa Generar. Obtienes varias variaciones. Compáralas y elige la que mejor explica tu idea. Si no te convence, cambia una palabra del prompt y repite.
+
+[3:40–4:30] EN PANTALLA: Relleno generativo: se pinta una zona y se escribe la instrucción
+NARRACIÓN: Con el relleno generativo puedes editar: pinta una zona y escribe qué quieres añadir o quitar.
+
+[4:30–5:10] EN PANTALLA: Se descarga la imagen; pie de imagen en un documento
+NARRACIÓN: Descarga la imagen y, al usarla, indica en el pie que fue generada con Adobe Firefly. Revisa que no tenga errores, sobre todo si es un diagrama científico. ¡Ahora crea la tuya!
+">Copiar guion</button></div>
+  <p class="note">Graba la pantalla mientras sigues los pasos y lee la narración. Luego sube el video a YouTube o Drive.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Tiempo</th><th>En pantalla</th><th>Narración</th></tr></thead><tbody><tr><td>0:00–0:20</td><td>Portada del tutorial con ejemplos de imágenes generadas</td><td>Hola. Hoy vas a aprender a crear imágenes originales para tus trabajos con Adobe Firefly, sin saber dibujar.</td></tr><tr><td>0:20–0:50</td><td>firefly.adobe.com; Iniciar sesión</td><td>Entra en firefly punto adobe punto com e inicia sesión con un Adobe ID o tu cuenta de Google. Si tu universidad tiene licencia de Adobe, úsala.</td></tr><tr><td>0:50–1:20</td><td>Página principal; clic en Texto a imagen</td><td>Elige Texto a imagen. Aquí describes lo que quieres y Firefly lo dibuja.</td></tr><tr><td>1:20–2:20</td><td>Fórmula del prompt en pantalla; se escribe el ejemplo</td><td>Usa esta fórmula: sujeto, acción, entorno, estilo, iluminación y encuadre. Por ejemplo: ilustración plana de una célula animal con sus organelos, fondo blanco, estilo infografía educativa.</td></tr><tr><td>2:20–3:00</td><td>Panel lateral: relación de aspecto y tipo de contenido</td><td>Antes de generar, elige la relación de aspecto: horizontal para presentaciones, vertical para pósteres. Y el tipo: foto o arte.</td></tr><tr><td>3:00–3:40</td><td>Aparecen las variaciones; se compara y se elige una</td><td>Pulsa Generar. Obtienes varias variaciones. Compáralas y elige la que mejor explica tu idea. Si no te convence, cambia una palabra del prompt y repite.</td></tr><tr><td>3:40–4:30</td><td>Relleno generativo: se pinta una zona y se escribe la instrucción</td><td>Con el relleno generativo puedes editar: pinta una zona y escribe qué quieres añadir o quitar.</td></tr><tr><td>4:30–5:10</td><td>Se descarga la imagen; pie de imagen en un documento</td><td>Descarga la imagen y, al usarla, indica en el pie que fue generada con Adobe Firefly. Revisa que no tenga errores, sobre todo si es un diagrama científico. ¡Ahora crea la tuya!</td></tr></tbody></table></div>
+  <p class="foot">Las funciones, los planes y los créditos cambian con frecuencia: comprueba la web oficial, firefly.adobe.com, antes de usarla.</p>
+ </div></div>
+</section>
+<section class="view" id="v-synthesia" data-v="synthesia" style="--c1:#0b6b64;--c2:#dcf3ef" hidden>
+ <div class="hero band"><div class="wrap hg">
+  <div><p class="crumb"><a href="#inicio">Generación de recursos multimedia</a> / Synthesia</p>
+   <h1>Synthesia</h1><p class="lead">Videos con un presentador virtual a partir de un guion escrito, en más de 140 idiomas.</p>
+   <nav class="scroll sub"><a href="#synthesia-que">¿Qué es?</a><a href="#synthesia-como">¿Cómo se usa?</a><a href="#synthesia-ben">Beneficios</a><a href="#synthesia-man">Manual</a></nav></div>
+  <div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="Video con un presentador virtual y subtítulos">
+<ellipse cx="190" cy="276" rx="155" ry="13" fill="#000" opacity=".18"/>
+<rect x="40" y="56" width="290" height="200" rx="12" fill="#0d2b29"/>
+<rect x="52" y="68" width="266" height="150" rx="6" fill="#bfe9e2"/>
+<rect x="210" y="86" width="90" height="56" rx="4" fill="#fff"/><rect x="220" y="98" width="60" height="7" rx="3" fill="#0b6b64"/><rect x="220" y="112" width="48" height="6" rx="3" fill="#8cc9c0"/><rect x="220" y="124" width="54" height="6" rx="3" fill="#8cc9c0"/>
+<path d="M78 218 Q80 168 130 160 Q180 168 182 218z" fill="#f05a3c"/>
+<circle cx="130" cy="124" r="28" fill="#e9b48f"/><path d="M102 120 Q104 92 132 94 Q158 94 160 118 Q150 104 128 108 Q112 110 102 120z" fill="#2b1d16"/>
+<rect x="98" y="196" width="170" height="16" rx="4" fill="#000" opacity=".65"/><rect x="108" y="202" width="150" height="4" rx="2" fill="#fff"/>
+<rect x="52" y="230" width="266" height="5" rx="2" fill="#2e5552"/><rect x="52" y="230" width="110" height="5" rx="2" fill="#4fd1bd"/>
+<path d="M60 240l12 7-12 7z" fill="#fff"/>
+<g font-family="Red Hat Display,sans-serif" font-weight="700" font-size="15">
+<rect x="300" y="36" width="50" height="30" rx="15" fill="#fff"/><text x="314" y="56" fill="#0b6b64">ES</text>
+<rect x="330" y="84" width="50" height="30" rx="15" fill="#4fd1bd"/><text x="345" y="104" fill="#0d2b29">EN</text>
+<rect x="320" y="132" width="50" height="30" rx="15" fill="#fff"/><text x="335" y="152" fill="#0b6b64">FR</text></g>
+</svg></div></div></div>
+ <div class="band" id="synthesia-que"><div class="wrap two">
+  <div><h2><span class="ic">📌</span>¿Qué es?</h2><p>Synthesia es una plataforma web de video con IA que convierte un guion de texto en un video con un presentador virtual (avatar) que habla con voz sintética, sin cámara, micrófono ni estudio. Ofrece avatares, plantillas, subtítulos automáticos y más de 140 idiomas y acentos.</p><p>En educación su propósito es producir videos explicativos, microlecciones y tutoriales de forma rápida. Para el estudiante es una forma de aprender explicando: para que el avatar enseñe algo, primero tienes que escribir un guion claro, ordenado y breve.</p></div>
+  <dl class="facts"><div><dt>Tipo de herramienta</dt><dd>IA generativa · creación multimedia (video)</dd></div><div><dt>Dónde se usa</dt><dd>Navegador web (synthesia.io)</dd></div><div><dt>Coste</dt><dd>Plan gratuito con pocos minutos de video al mes; planes de pago con más minutos y avatares</dd></div><div><dt>Qué entrega</dt><dd>Video MP4 descargable o enlace para compartir, con subtítulos</dd></div></dl></div></div>
+ <div class="band tint" id="synthesia-como"><div class="wrap">
+  <h2><span class="ic">⚙️</span>¿Cómo funciona y cómo se usa?</h2>
+  <h3>Pasos esenciales para empezar</h3><ol class="steps"><li><b>Crea tu cuenta</b><p>Entra en synthesia.io y pulsa «Get started for free» (empezar gratis). Regístrate con tu correo o tu cuenta de Google.</p></li><li><b>Crea un video</b><p>Pulsa «Crear video» y elige: una plantilla, empezar desde cero o el asistente de IA, que genera un primer video a partir de una idea, un documento o una URL.</p></li><li><b>Conoce el editor</b><p>Funciona como unas diapositivas: cada escena tiene un avatar, un fondo y elementos (texto, imágenes, formas). Debajo de cada escena está la caja del guion.</p></li><li><b>Escribe el guion</b><p>Lo que escribas en la caja del guion es exactamente lo que dirá el avatar. Usa frases cortas y una idea por escena.</p></li><li><b>Elige avatar, idioma y voz</b><p>Cambia el avatar desde el panel y elige el idioma y la voz. Pulsa reproducir para escuchar cómo suena cada escena.</p></li><li><b>Añade apoyo visual</b><p>Inserta títulos, imágenes, iconos, música de fondo y transiciones. Activa los subtítulos.</p></li><li><b>Ajusta la pronunciación</b><p>Si una palabra suena mal, usa la herramienta de pronunciación o escríbela como se dice. Añade pausas entre ideas.</p></li><li><b>Genera y comparte</b><p>Pulsa «Generar». El renderizado tarda unos minutos. Después comparte el enlace o descarga el MP4.</p></li></ol>
+  <h3>Interfaz básica</h3><div class="pairs four"><div><h4>Panel de escenas</h4><p>Las escenas del video en orden; se añaden, duplican y reordenan.</p></div><div><h4>Lienzo</h4><p>La escena con el avatar y los elementos visuales.</p></div><div><h4>Caja de guion</h4><p>Debajo del lienzo: el texto que dice el avatar y el botón para escucharlo.</p></div><div><h4>Barra superior</h4><p>Avatares, texto, medios, formas, música, idioma y el botón Generar.</p></div></div>
+  <h3>Prompts y comandos clave</h3><p class="note">Cambia lo que está entre corchetes por tu tema.</p><div class="prompts"><div class="pr"><div class="prh"><span>Asistente de IA</span><button class="cp" type="button">Copiar</button></div><p class="pt">Crea un video de 2 minutos que explique [tema] a estudiantes de primer año, con 4 escenas: una pregunta inicial que despierte interés, la explicación, un ejemplo cotidiano y un resumen final.</p></div><div class="pr"><div class="prh"><span>Desde un documento</span><button class="cp" type="button">Copiar</button></div><p class="pt">Sube tu resumen o tu PDF y pide: convierte este documento en un video de 5 escenas, una idea por escena, con lenguaje sencillo.</p></div><div class="pr"><div class="prh"><span>Guion de una escena</span><button class="cp" type="button">Copiar</button></div><p class="pt">¿Sabías que el 70 % de la superficie terrestre está cubierta de agua? Pero solo una pequeña parte es agua dulce. Hoy vamos a ver por qué es tan importante cuidarla.</p></div><div class="pr"><div class="prh"><span>Regla de duración</span><button class="cp" type="button">Copiar</button></div><p class="pt">Calcula unas 130–150 palabras por minuto de video.</p></div></div>
+ </div></div>
+ <div class="band" id="synthesia-ben"><div class="wrap">
+  <h2><span class="ic">💡</span>Beneficios en el aprendizaje</h2><div class="pairs"><div><h4>Aprender explicando</h4><p>Para escribir el guion tienes que entender el tema y ordenarlo, como en la técnica Feynman: si no lo puedes explicar sencillo, aún no lo dominas.</p></div><div><h4>Síntesis y escritura</h4><p>El guion obliga a decir lo esencial en poco tiempo, con frases claras.</p></div><div><h4>Idiomas</h4><p>Puedes escuchar tu contenido en otro idioma, preparar una exposición en inglés o practicar la pronunciación.</p></div><div><h4>Accesibilidad</h4><p>Los subtítulos y el ritmo controlado ayudan a compañeros con dificultades auditivas o de lectura.</p></div><div><h4>Competencia digital</h4><p>Practicas producción audiovisual: guion, escenas y montaje, útil para tu portafolio.</p></div></div>
+  <h3>Casos de uso prácticos para estudiantes</h3><div class="pairs four cases"><div><h4>Videoexposición</h4><p>Cuando la tarea pide entregar una exposición grabada.</p></div><div><h4>Microlección para compañeros</h4><p>Un video de 2 minutos sobre un tema difícil para repasar.</p></div><div><h4>Proyecto en otro idioma</h4><p>La misma presentación en español y en inglés.</p></div><div><h4>Tutorial de un procedimiento</h4><p>Los pasos de una práctica de laboratorio o de un programa.</p></div></div>
+  <div class="warn"><h3>Úsala con criterio</h3><ul><li>No crees avatares ni voces de personas reales sin su consentimiento; Synthesia lo prohíbe y revisa el contenido.</li><li>Indica que el presentador es un avatar generado con IA.</li><li>Si la tarea evalúa tu expresión oral, el avatar no te sustituye: pregunta a tu docente.</li><li>Comprueba los datos del guion, sobre todo si lo escribió el asistente de IA.</li></ul></div>
+ </div></div>
+ <div class="band tint" id="synthesia-man"><div class="wrap">
+  <h2><span class="ic">📖</span>Manual de uso / Recurso práctico</h2>
+  <div class="pdf"><div class="doc" aria-hidden="true"><b>PDF</b></div><div>
+   <h3>Manual de Synthesia en PDF</h3>
+   <p>Guía de Synthesia con los cuatro apartados, los pasos, los prompts y el guion del tutorial.</p></div><a class="dl" href="manual-synthesia.pdf" download>Descargar manual</a><a class="dl alt" href="manual-synthesia.pdf" target="_blank" rel="noopener">Ver en línea</a></div>
+  <div class="gh"><h3>Guion de video tutorial (unos 5 minutos)</h3><button class="cp" type="button" data-t="[0:00–0:20] EN PANTALLA: Portada del tutorial; un avatar saluda
+NARRACIÓN: Hola. Hoy vas a aprender a crear un video con un presentador virtual usando Synthesia, sin cámara ni micrófono.
+
+[0:20–0:50] EN PANTALLA: synthesia.io; botón para empezar gratis
+NARRACIÓN: Entra en synthesia punto io y crea una cuenta gratuita con tu correo o tu cuenta de Google.
+
+[0:50–1:30] EN PANTALLA: Botón Crear video; plantilla, desde cero o asistente de IA
+NARRACIÓN: Pulsa Crear video. Puedes partir de una plantilla, empezar desde cero o usar el asistente de IA con una idea o un documento.
+
+[1:30–2:20] EN PANTALLA: Recorrido por el editor: escenas, lienzo y caja de guion
+NARRACIÓN: El editor funciona como unas diapositivas. Cada escena tiene un avatar, un fondo y, debajo, la caja del guion. Lo que escribas ahí es lo que dirá el avatar.
+
+[2:20–3:10] EN PANTALLA: Se escribe el guion de una escena; se reproduce
+NARRACIÓN: Escribe frases cortas, una idea por escena. Calcula unas ciento cuarenta palabras por minuto. Pulsa reproducir para escucharlo.
+
+[3:10–3:50] EN PANTALLA: Cambio de avatar, idioma y voz
+NARRACIÓN: Elige el avatar, el idioma y la voz. Puedes hacer el mismo video en inglés en pocos clics.
+
+[3:50–4:30] EN PANTALLA: Se añaden un título, una imagen y los subtítulos
+NARRACIÓN: Añade títulos, imágenes y música, y activa los subtítulos para que el video sea accesible.
+
+[4:30–5:10] EN PANTALLA: Botón Generar; video terminado y enlace
+NARRACIÓN: Pulsa Generar, espera unos minutos y comparte el enlace o descarga el video. Recuerda indicar que el presentador es un avatar de IA. ¡A crear!
+">Copiar guion</button></div>
+  <p class="note">Graba la pantalla mientras sigues los pasos y lee la narración. Luego sube el video a YouTube o Drive.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Tiempo</th><th>En pantalla</th><th>Narración</th></tr></thead><tbody><tr><td>0:00–0:20</td><td>Portada del tutorial; un avatar saluda</td><td>Hola. Hoy vas a aprender a crear un video con un presentador virtual usando Synthesia, sin cámara ni micrófono.</td></tr><tr><td>0:20–0:50</td><td>synthesia.io; botón para empezar gratis</td><td>Entra en synthesia punto io y crea una cuenta gratuita con tu correo o tu cuenta de Google.</td></tr><tr><td>0:50–1:30</td><td>Botón Crear video; plantilla, desde cero o asistente de IA</td><td>Pulsa Crear video. Puedes partir de una plantilla, empezar desde cero o usar el asistente de IA con una idea o un documento.</td></tr><tr><td>1:30–2:20</td><td>Recorrido por el editor: escenas, lienzo y caja de guion</td><td>El editor funciona como unas diapositivas. Cada escena tiene un avatar, un fondo y, debajo, la caja del guion. Lo que escribas ahí es lo que dirá el avatar.</td></tr><tr><td>2:20–3:10</td><td>Se escribe el guion de una escena; se reproduce</td><td>Escribe frases cortas, una idea por escena. Calcula unas ciento cuarenta palabras por minuto. Pulsa reproducir para escucharlo.</td></tr><tr><td>3:10–3:50</td><td>Cambio de avatar, idioma y voz</td><td>Elige el avatar, el idioma y la voz. Puedes hacer el mismo video en inglés en pocos clics.</td></tr><tr><td>3:50–4:30</td><td>Se añaden un título, una imagen y los subtítulos</td><td>Añade títulos, imágenes y música, y activa los subtítulos para que el video sea accesible.</td></tr><tr><td>4:30–5:10</td><td>Botón Generar; video terminado y enlace</td><td>Pulsa Generar, espera unos minutos y comparte el enlace o descarga el video. Recuerda indicar que el presentador es un avatar de IA. ¡A crear!</td></tr></tbody></table></div>
+  <p class="foot">Las funciones, los planes y los créditos cambian con frecuencia: comprueba la web oficial, synthesia.io, antes de usarla.</p>
+ </div></div>
+</section>
+</main>
+<footer class="band"><div class="wrap">Guía didáctica para estudiantes universitarios · Herramientas de IA en la educación · Información revisada en diciembre de 2026.</div></footer>
+<script>{
+const views=[...document.querySelectorAll('.view')],links=[...document.querySelectorAll('header nav a')];
+const route=()=>{const h=location.hash.slice(1)||'inicio';let v=views.find(x=>x.dataset.v===h);
+ const sec=!v&&document.getElementById(h);if(sec)v=sec.closest('.view');if(!v)v=views[0];
+ views.forEach(x=>x.hidden=x!==v);links.forEach(a=>a.dataset.n===v.dataset.v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(sec)sec.scrollIntoView();else window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button.cp');if(!b)return;
+ const t=b.dataset.t||b.closest('.pr').querySelector('.pt').textContent;const old=b.textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){b.textContent='No se pudo copiar'}
+ setTimeout(()=>b.textContent=old,1800)});
+}</script>
+</body></html>
